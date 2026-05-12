@@ -1,0 +1,818 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+    content="width=device-width, initial-scale=1.0">
+
+    <title>
+        Unified Identity System
+    </title>
+
+    <!-- Bootstrap -->
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+    <!-- Font Awesome -->
+
+    <link rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- CSS -->
+
+    <link rel="stylesheet"
+    href="style.css">
+
+</head>
+
+<body>
+
+    <div class="d-flex">
+
+        <!-- SIDEBAR -->
+
+        <div class="sidebar p-4">
+
+            <!-- LOGO -->
+
+            <h2 class="logo">
+                UIS
+            </h2>
+
+            <!-- NAVIGATION -->
+
+            <ul class="nav flex-column mt-5">
+
+                <!-- DASHBOARD -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link active-link"
+                    href="#dashboard">
+
+                        <i class="fa-solid fa-house"></i>
+
+                        Dashboard
+
+                    </a>
+
+                </li>
+
+                <!-- PROFILE -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link"
+                    href="#"
+                    onclick="toggleProfile()">
+
+                        <i class="fa-solid fa-user"></i>
+
+                        Profile
+
+                    </a>
+
+                    <!-- PROFILE DETAILS -->
+
+                    <div id="profileDetails"
+                    class="profile-details">
+
+                        <p>
+
+                            <strong>Name:</strong>
+
+                            <span id="profileName">
+                                User Name
+                            </span>
+
+                        </p>
+
+                        <p>
+
+                            <strong>Email:</strong>
+
+                            <span id="profileEmail">
+                                user@gmail.com
+                            </span>
+
+                        </p>
+
+                    </div>
+
+                </li>
+
+                <!-- IDENTITY -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link"
+                    href="#identity">
+
+                        <i class="fa-solid fa-id-card"></i>
+
+                        Identity Services
+
+                    </a>
+
+                </li>
+
+                <!-- TRANSPORT -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link"
+                    href="#transport">
+
+                        <i class="fa-solid fa-car"></i>
+
+                        Transport Services
+
+                    </a>
+
+                </li>
+
+                <!-- CITIZEN -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link"
+                    href="#citizen">
+
+                        <i class="fa-solid fa-earth-asia"></i>
+
+                        Citizen Services
+
+                    </a>
+
+                </li>
+
+                <!-- DOCUMENTS -->
+
+                <li class="nav-item mb-4">
+
+                    <a class="nav-link"
+                    href="#documents">
+
+                        <i class="fa-solid fa-folder"></i>
+
+                        Documents
+
+                    </a>
+
+                </li>
+
+                <!-- LOGOUT -->
+
+                <li class="nav-item mt-5">
+
+                    <button onclick="logoutUser()"
+                    class="logout-btn">
+
+                        <i class="fa-solid fa-right-from-bracket"></i>
+
+                        Logout
+
+                    </button>
+
+                </li>
+
+            </ul>
+
+        </div>
+
+        <!-- MAIN CONTENT -->
+
+        <div class="main-content">
+
+            <!-- TOPBAR -->
+
+            <div class="topbar">
+
+                <div class="menu-section">
+
+                    <button id="menuBtn">
+
+                        <i class="fa-solid fa-bars"></i>
+
+                    </button>
+
+                    <h2>
+                        Unified Identity Dashboard
+                    </h2>
+
+                </div>
+
+                <!-- SEARCH -->
+
+                <input type="text"
+                id="searchInput"
+                placeholder="Search Services">
+
+            </div>
+
+            <!-- HERO -->
+
+            <div class="hero-box"
+            id="dashboard">
+
+                <h1>
+                    Welcome to Unified Identity System
+                </h1>
+
+                <p>
+                    Access all government identity services from one secure platform.
+                </p>
+
+            </div>
+
+            <!-- DASHBOARD CARDS -->
+
+            <div class="row mt-5 g-4">
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <i class="fa-solid fa-layer-group"></i>
+
+                        <h2>
+                            8
+                        </h2>
+
+                        <p>
+                            Total Services
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <i class="fa-solid fa-file"></i>
+
+                        <h2 id="docCount">
+                            0
+                        </h2>
+
+                        <p>
+                            Uploaded Documents
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <i class="fa-solid fa-user-check"></i>
+
+                        <h2>
+                            1
+                        </h2>
+
+                        <p>
+                            Active User
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <div class="col-md-3">
+
+                    <div class="dashboard-card">
+
+                        <i class="fa-solid fa-shield-halved"></i>
+
+                        <h2>
+                            100%
+                        </h2>
+
+                        <p>
+                            Secure Access
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- SERVICES -->
+
+            <div class="container-fluid mt-5">
+
+                <!-- IDENTITY -->
+
+                <h2 id="identity"
+                class="section-title">
+
+                    Identity Services
+
+                </h2>
+
+                <div class="row g-4">
+
+                    <!-- AADHAAR -->
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-id-card"></i>
+
+                            <h3>
+                                Aadhaar
+                            </h3>
+
+                            <p>
+                                UIDAI identity services.
+                            </p>
+
+                            <a href="https://uidai.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="aadhaar.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PAN -->
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-address-card"></i>
+
+                            <h3>
+                                PAN Card
+                            </h3>
+
+                            <p>
+                                Income tax services.
+                            </p>
+
+                            <a href="https://www.incometax.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="pan.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <!-- PASSPORT -->
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-passport"></i>
+
+                            <h3>
+                                Passport
+                            </h3>
+
+                            <p>
+                                Passport and travel services.
+                            </p>
+
+                            <a href="https://www.passportindia.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="passport.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- TRANSPORT -->
+
+                <h2 id="transport"
+                class="section-title">
+
+                    Transport Services
+
+                </h2>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-car"></i>
+
+                            <h3>
+                                Driving License
+                            </h3>
+
+                            <p>
+                                Transport related services.
+                            </p>
+
+                            <a href="https://parivahan.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="license.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- CITIZEN -->
+
+                <h2 id="citizen"
+                class="section-title">
+
+                    Citizen Services
+
+                </h2>
+
+                <div class="row g-4">
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-cloud"></i>
+
+                            <h3>
+                                DigiLocker
+                            </h3>
+
+                            <p>
+                                Secure cloud document storage.
+                            </p>
+
+                            <a href="https://www.digilocker.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="digilocker.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4">
+
+                        <div class="service-card searchable">
+
+                            <i class="fa-solid fa-building-columns"></i>
+
+                            <h3>
+                                e-Sevai
+                            </h3>
+
+                            <p>
+                                Tamil Nadu citizen services.
+                            </p>
+
+                            <a href="https://www.tnesevai.tn.gov.in/"
+                            target="_blank">
+
+                                <button>
+                                    Open
+                                </button>
+
+                            </a>
+
+                            <br>
+
+                            <a href="esevai.html">
+
+                                <button style="margin-top:10px;">
+                                    Instructions
+                                </button>
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- DOCUMENTS -->
+
+                <div id="documents"
+                class="documents-box">
+
+                    <h2 class="section-title">
+                        Documents
+                    </h2>
+
+                    <p>
+                        Upload and manage your documents securely.
+                    </p>
+
+                    <!-- UPLOAD -->
+
+                    <div class="upload-box">
+
+                        <input type="file"
+                        id="fileInput">
+
+                        <button onclick="uploadDocument()">
+                            Upload Document
+                        </button>
+
+                    </div>
+
+                    <!-- FILE LIST -->
+
+                    <div id="fileList"
+                    class="file-list">
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- SCRIPT -->
+
+    <script>
+
+        // PROFILE DATA
+
+        document.getElementById("profileName").innerText =
+        localStorage.getItem("userName");
+
+        document.getElementById("profileEmail").innerText =
+        localStorage.getItem("userEmail");
+
+        // PROFILE TOGGLE
+
+        function toggleProfile(){
+
+            let profile =
+            document.getElementById("profileDetails");
+
+            if(profile.style.display === "block"){
+
+                profile.style.display = "none";
+
+            }
+
+            else{
+
+                profile.style.display = "block";
+
+            }
+
+        }
+
+        // SEARCH
+
+        document.getElementById("searchInput")
+        .addEventListener("keyup", function(){
+
+            let filter =
+            this.value.toLowerCase();
+
+            let cards =
+            document.querySelectorAll(".searchable");
+
+            cards.forEach(function(card){
+
+                let text =
+                card.innerText.toLowerCase();
+
+                if(text.includes(filter)){
+
+                    card.parentElement.style.display =
+                    "block";
+
+                }
+
+                else{
+
+                    card.parentElement.style.display =
+                    "none";
+
+                }
+
+            });
+
+        });
+
+        // SIDEBAR TOGGLE
+
+        const menuBtn =
+        document.getElementById("menuBtn");
+
+        const sidebar =
+        document.querySelector(".sidebar");
+
+        const mainContent =
+        document.querySelector(".main-content");
+
+        menuBtn.addEventListener("click", () => {
+
+            sidebar.classList.toggle("close-sidebar");
+
+            mainContent.classList.toggle("expand-content");
+
+        });
+
+        // DOCUMENT COUNT
+
+        let documentCount = 0;
+
+        // DOCUMENT UPLOAD
+
+        function uploadDocument(){
+
+            let input =
+            document.getElementById("fileInput");
+
+            let fileList =
+            document.getElementById("fileList");
+
+            if(input.files.length > 0){
+
+                let file =
+                input.files[0];
+
+                let fileName =
+                file.name;
+
+                let fileURL =
+                URL.createObjectURL(file);
+
+                let fileItem =
+                document.createElement("div");
+
+                fileItem.classList.add("file-item");
+
+                fileItem.innerHTML = `
+
+                    <span>
+
+                        <i class="fa-solid fa-file"></i>
+
+                        ${fileName}
+
+                    </span>
+
+                    <div class="file-actions">
+
+                        <a href="${fileURL}"
+                        download="${fileName}">
+
+                            <button class="download-btn">
+
+                                Download
+
+                            </button>
+
+                        </a>
+
+                        <button class="delete-btn"
+                        onclick="deleteDocument(this)">
+
+                            Delete
+
+                        </button>
+
+                    </div>
+
+                `;
+
+                fileList.appendChild(fileItem);
+
+                input.value = "";
+
+                documentCount++;
+
+                document.getElementById("docCount").innerText =
+                documentCount;
+
+            }
+
+            else{
+
+                alert("Please choose a file.");
+
+            }
+
+        }
+
+        // DELETE DOCUMENT
+
+        function deleteDocument(button){
+
+            button.parentElement.parentElement.remove();
+
+            documentCount--;
+
+            document.getElementById("docCount").innerText =
+            documentCount;
+
+        }
+
+        // LOGOUT
+
+        function logoutUser(){
+
+            alert("Logged Out Successfully!");
+
+            window.location.href = "login.html";
+
+        }
+
+    </script>
+
+</body>
+
+</html>
